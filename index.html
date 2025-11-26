@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinchana | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 3px;
+            background-color: var(--primary-color);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), url('https://png.pngtree.com/thumb_back/fw800/background/20210219/pngtree-floral-magazine-portfolio-background-image-image_562106.jpg') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-content span {
+            color: var(--primary-color);
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-img {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .about-img:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+        }
+
+        /* Skills Section */
+        .skills-section {
+            background-color: var(--light-color);
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-category {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .skill-category h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .skill-category h3 i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+
+        .skill-item {
+            margin-bottom: 15px;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .skill-bar {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .skill-level {
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 5px;
+        }
+
+        /* Achievements Section */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .achievement-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .achievement-icon {
+            width: 70px;
+            height: 70px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .achievement-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        /* Certificates Section */
+        .certificates-section {
+            background-color: var(--light-color);
+        }
+
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .certificate-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .certificate-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .certificate-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .certificate-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .certificate-card:hover .certificate-img img {
+            transform: scale(1.1);
+        }
+
+        .certificate-info {
+            padding: 20px;
+        }
+
+        .certificate-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        .certificate-info p {
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        /* Resume Section */
+        .resume-content {
+            display: flex;
+            gap: 50px;
+        }
+
+        .resume-download {
+            flex: 1;
+            text-align: center;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .resume-icon {
+            width: 100px;
+            height: 100px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 2.5rem;
+        }
+
+        .resume-download h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        .resume-download p {
+            margin-bottom: 25px;
+        }
+
+        .resume-preview {
+            flex: 1;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .resume-preview h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+
+        .resume-item {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .resume-item:last-child {
+            border-bottom: none;
+        }
+
+        .resume-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--secondary-color);
+        }
+
+        .resume-item .date {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        /* Projects Section */
+        .projects {
+            background-color: var(--light-color);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-img img {
+            transform: scale(1.1);
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+
+        .project-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        .project-info p {
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            background-color: var(--light-color);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: flex;
+            gap: 50px;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .contact-text h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .contact-form {
+            flex: 1;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        textarea.form-control {
+            height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content, .contact-content, .resume-content {
+                flex-direction: column;
+            }
+            
+            .about-img, .about-text, .contact-info, .contact-form, .resume-download, .resume-preview {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 0;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                flex-direction: column;
+                background-color: white;
+                text-align: center;
+                transition: all 0.5s ease;
+                box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Port<span>folio</span></a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#achievements">Achievements</a></li>
+                    <li><a href="#certificates">Certificates</a></li>
+                    <li><a href="#resume">Resume</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Hi, I'm <span>Sinchana Bangera</span></h1>
+<p>I'm a 5th-semester undergraduate student specializing in Artificial Intelligence and Data Science. I enjoy building intelligent systems and web applications that solve real-world problems and make learning and technology more accessible.</p>
+<a href="#projects" class="btn">View My Work</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Me</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-img">
+    <img src="pro.jpg" alt="Sinchana Bangera">
+</div>
+                <div class="about-text">
+                   <h3>Hello! I'm Sinchana Bangera, an AI & DS Student</h3>
+<p>I am a 5th-semester undergraduate student specializing in Artificial Intelligence and Data Science. I am passionate about building intelligent systems, predictive models, and web applications that solve real-world problems.</p>
+<p>In my free time, I enjoy learning new technologies, experimenting with machine learning projects, and exploring innovative solutions that combine AI with practical applications.</p>
+
+                    <a href="#contact" class="btn" style="margin-top: 20px;">Get In Touch</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+   <section id="skills" class="skills-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>My Skills</h2>
+        </div>
+        <div class="skills-container">
+            <!-- Programming & ML -->
+            <div class="skill-category">
+                <h3><i class="fas fa-brain"></i> AI & Machine Learning</h3>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Python</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width: 90%;"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Scikit-Learn</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width: 85%;"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>NumPy / Pandas</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width: 85%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Web Development -->
+            <div class="skill-category">
+                <h3><i class="fas fa-code"></i> Web Development</h3>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>HTML/CSS</span>
+                        <span>95%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width: 95%;"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>JavaScript</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width: 85%;"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Flask / Django</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width: 80%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ML Tools & Visualization -->
+            <div class="skill-category">
+                <h3><i class="fas fa-chart-line"></i> ML & Data Tools</h3>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Data Visualization</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width: 80%;"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>Matplotlib / Seaborn</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width: 80%;"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-name">
+                        <span>ML Algorithms</span>
+                        <span>75%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-level" style="width: 75%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Achievements Section -->
+<section id="achievements" class="achievements">
+    <div class="container">
+        <div class="section-title">
+            <h2>Achievements</h2>
+        </div>
+        <div class="achievements-grid">
+            <!-- Achievement 1 -->
+            <div class="achievement-card">
+                <div class="achievement-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h3>Cleared ICAT Aptitude Test</h3>
+                <p>Successfully cleared the Common Aptitude Test conducted by ICAT, demonstrating strong problem-solving and analytical skills.</p>
+                <a href="icat.pdf" target="_blank" class="btn">View Certificate</a>
+            </div>
+
+            <!-- Achievement 2 -->
+            <div class="achievement-card">
+                <div class="achievement-icon">
+                    <i class="fas fa-medal"></i>
+                </div>
+                <h3>Machine Learning Internship - RINEX</h3>
+                <p>Completed a hands-on internship on Machine Learning at RINEX, gaining practical experience in ML model development and data analysis.</p>
+                <a href="internml.pdf" target="_blank" class="btn">View Certificate</a>
+            </div>
+
+            <!-- Achievement 3 -->
+            <div class="achievement-card">
+                <div class="achievement-icon">
+                    <i class="fas fa-award"></i>
+                </div>
+                <h3>Web Development Internship - RINEX</h3>
+                <p>Undertook a Web Development internship at RINEX, building responsive websites and learning frontend and backend integration.</p>
+                <a href="internweb.pdf" target="_blank" class="btn">View Certificate</a>
+            </div>
+
+            
+        </div>
+    </div>
+</section>
+
+
+
+   <!-- Achievements Section -->
+<section id="achievements" class="achievements">
+    <div class="container">
+        <div class="section-title">
+            <h2>Certifications</h2>
+        </div>
+        <div class="achievements-grid">
+
+            <!-- Machine Learning Internship -->
+            <div class="achievement-card">
+                <div class="achievement-icon">
+                    <i class="fas fa-medal"></i>
+                </div>
+                <h3>Machine Learning Internship</h3>
+                <p>Completed a hands-on internship on Machine Learning at RINEX, gaining practical experience in ML model development and data analysis.</p>
+                <a href="internml.pdf" target="_blank" class="btn">View Certificate</a>
+            </div>
+
+
+            <!-- Apache Spark for Java Developers -->
+            <div class="achievement-card">
+                <div class="achievement-icon">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <h3>Apache Spark for Java Developers</h3>
+                <p>Completed the Apache Spark for Java Developers certification, enhancing skills in big data processing and analytics.</p>
+                <a href="apache.pdf" target="_blank" class="btn">View Certificate</a>
+            </div>
+
+            <!-- Systemtron Internship -->
+            <div class="achievement-card">
+                <div class="achievement-icon">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <h3>Systemtron Internship</h3>
+                <p>Completed an internship at Systemtron, gaining exposure to real-world software development practices.</p>
+                <a href="sys.jpg" target="_blank" class="btn">View Certificate</a>
+            </div>
+
+            <!-- Data Analytics Job Simulation -->
+            <div class="achievement-card">
+                <div class="achievement-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Data Analytics Job Simulation</h3>
+                <p>Completed a Data Analytics job simulation, learning practical approaches to analyzing and interpreting real-world datasets.</p>
+                <a href="del.pdf" target="_blank" class="btn">View Certificate</a>
+            </div>
+
+            <!-- Computer Networking Certificate -->
+            <div class="achievement-card">
+                <div class="achievement-icon">
+                    <i class="fas fa-network-wired"></i>
+                </div>
+                <h3>Computer Networking Certificate</h3>
+                <p>Earned a certificate in Computer Networking, demonstrating knowledge in networking concepts, protocols, and troubleshooting.</p>
+                <a href="cn.pdf" target="_blank" class="btn">View Certificate</a>
+            </div>
+
+            <!-- Front End Web Developer Certification -->
+            <div class="achievement-card">
+                <div class="achievement-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3>Front End Web Developer Certification</h3>
+                <p>Completed a Front End Web Developer certification, focusing on HTML, CSS, JavaScript, and building responsive websites.</p>
+                <a href="front.pdf" target="_blank" class="btn">View Certificate</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Resume Section -->
+<section id="resume" class="resume">
+    <div class="container">
+        <div class="section-title">
+            <h2>Resume</h2>
+        </div>
+        <div class="resume-content" style="text-align: center;">
+            
+            <!-- Add your image here -->
+            <img src="g.jpg" alt="My Photo" 
+                 style="width:150px; height:150px; border-radius:50%; object-fit:cover; margin-bottom:15px;">
+            
+            <div class="resume-download">
+                <div class="resume-icon">
+                    <i class="fas fa-file-download"></i>
+                </div>
+                <h3>Download My Resume</h3>
+                <p>Get a complete overview of my education, skills, and internships in a printable format.</p>
+                <a href="resume.pdf" target="_blank" class="btn"><i class="fas fa-download"></i> Download PDF</a>
+            </div>
+
+            <div class="resume-preview">
+                <h3>Experience</h3>
+                
+                <div class="resume-item">
+                    <h4>Machine Learning Intern</h4>
+                    <p class="date">June 2025 - July 2025</p>
+                    <p>RINEX</p>
+                    <p>Worked on predictive modeling, data preprocessing, and building machine learning models using Python and Scikit-learn.</p>
+                </div>
+
+                <div class="resume-item">
+                    <h4>Web Development Intern</h4>
+                    <p class="date">July 2025 - August 2025</p>
+                    <p>RINEX</p>
+                    <p>Developed responsive web applications using HTML, CSS, and JavaScript while learning the fundamentals of backend integration.</p>
+                </div>
+
+                <div class="resume-item">
+                    <h4>Systemtron Internship</h4>
+                    <p class="date">2025</p>
+                    <p>Systemtron</p>
+                    <p>Gained practical knowledge in software development and exposure to professional IT workflows.</p>
+                </div>
+
+                <h3 style="margin-top: 30px;">Education</h3>
+                <div class="resume-item">
+                    <h4>Bachelor of Engineering in Artificial Intelligence & Data Science</h4>
+                    <p class="date">2025 - Present</p>
+                    <p>Global Academy of Technology, Bangalore</p>
+                    <p>Currently pursuing 5th semester, focusing on Artificial Intelligence, Machine Learning, and Data Analytics.</p>
+                </div>
+
+                <div class="resume-item">
+                    <h4>Pre University College (PUC)</h4>
+                    <p class="date">2020 - 2022</p>
+                    <p>Poorna Prajna College, Udupi</p>
+                    <p>Completed PUC with strong academic performance in Science stream (Physics, Chemistry, Math, Biology).</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+   <!-- Projects Section -->
+<section id="projects" class="projects">
+    <div class="container">
+        <div class="section-title">
+            <h2>My Projects</h2>
+        </div>
+        <div class="projects-grid">
+
+            <!-- Project 1 -->
+            <div class="project-card">
+                <div class="project-img">
+                    <img src="https://www.bing.com/th/id/OIP.OtuCr3b_8DfdDJG5CRySuwAAAA?w=244&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2" alt="Crop Yield Prediction">
+                </div>
+                <div class="project-info">
+                    <h3>Crop Yield Prediction</h3>
+                    <p>Built a machine learning model to predict crop yield based on environmental factors like soil type, rainfall, and temperature, helping farmers plan effectively.</p>
+                    <div class="project-tags">
+                        <div class="tag">Python</div>
+                        <div class="tag">Scikit-learn</div>
+                        <div class="tag">Pandas</div>
+                    </div>
+                    <a href="https://github.com/sinchanasujana-ops/ML-Project" class="btn" target="_blank">View Project</a>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card">
+                <div class="project-img">
+                    <img src="https://images.unsplash.com/photo-1605902711622-cfb43c4437b5?auto=format&fit=crop&w=1674&q=80" alt="IPL Team Inning Prediction">
+                </div>
+                <div class="project-info">
+                    <h3>IPL Team Inning Prediction</h3>
+                    <p>Developed a predictive model to forecast IPL team innings based on player stats and historical match data using machine learning algorithms.</p>
+                    <div class="project-tags">
+                        <div class="tag">Python</div>
+                        <div class="tag">Scikit-learn</div>
+                        <div class="tag">Data Analysis</div>
+                    </div>
+                    <a href="https://github.com/sinchanasujana-ops/ML-PROJECT2" class="btn" target="_blank">View Project</a>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card">
+                <div class="project-img">
+                    <img src="https://www.bing.com/th/id/OIP.m8ePwqcsZSx5ZPSzfwxf1wHaEK?w=265&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2" alt="Customer Segmentation & Recommendation System">
+                </div>
+                <div class="project-info">
+                    <h3>Customer Segmentation & Recommendation System</h3>
+                    <p>Implemented an ML-based system that segments customers based on behavior and provides personalized product recommendations.</p>
+                    <div class="project-tags">
+                        <div class="tag">Python</div>
+                        <div class="tag">Scikit-learn</div>
+                        <div class="tag">Pandas</div>
+                    </div>
+                    <a href="https://github.com/sinchanasujana-ops/PROJECT3" class="btn" target="_blank">View Project</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- Contact Section (Modern Styled Version) -->
+<section id="contact" class="contact" style="padding: 60px 0; background-color: #f9f9f9;">
+  <div class="container" style="max-width: 1100px; margin: auto;">
+
+    <div class="section-title" style="text-align: center; margin-bottom: 40px;">
+      <h2 style="font-size: 32px; color: #333;">Contact Me</h2>
+    </div>
+
+    <div class="contact-content" style="display: flex; flex-wrap: wrap; gap: 40px;">
+
+      <!-- Left Column: Contact Info -->
+      <div class="contact-info" style="flex: 1; min-width: 300px;">
+        
+        <!-- Location -->
+        <div class="contact-item" style="display: flex; align-items: center; margin-bottom: 20px;">
+          <i class="fas fa-map-marker-alt" style="font-size: 24px; color: #0077b6; margin-right: 15px;"></i>
+          <div>
+            <h4 style="margin: 0;">Location</h4>
+            <p style="margin: 0;">
+              <a href="https://www.google.com/maps/place/Bangalore,+India/" target="_blank" style="text-decoration: none; color: #555;">
+                Bangalore, India
+              </a>
+            </p>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="contact-item" style="display: flex; align-items: center; margin-bottom: 20px;">
+          <i class="fas fa-envelope" style="font-size: 24px; color: #0077b6; margin-right: 15px;"></i>
+          <div>
+            <h4 style="margin: 0;">Email</h4>
+            <p style="margin: 0;">
+              <a href="mailto:sinchanasujana@gmail.com" style="text-decoration: none; color: #555;">
+                sinchanasujana@gmail.com
+              </a>
+            </p>
+          </div>
+        </div>
+
+        <!-- LinkedIn -->
+        <div class="contact-item" style="display: flex; align-items: center; margin-bottom: 20px;">
+          <i class="fab fa-linkedin" style="font-size: 24px; color: #0077b6; margin-right: 15px;"></i>
+          <div>
+            <h4 style="margin: 0;">LinkedIn</h4>
+            <p style="margin: 0;">
+              <a href="https://www.linkedin.com/in/sinchana-bangera-8a80a6325" target="_blank" style="text-decoration: none; color: #555;">
+                Visit My LinkedIn
+              </a>
+            </p>
+          </div>
+        </div>
+
+        <!-- GitHub -->
+        <div class="contact-item" style="display: flex; align-items: center;">
+          <i class="fab fa-github" style="font-size: 24px; color: #0077b6; margin-right: 15px;"></i>
+          <div>
+            <h4 style="margin: 0;">GitHub</h4>
+            <p style="margin: 0;">
+              <a href="https://github.com/sinchanasujana-ops" target="_blank" style="text-decoration: none; color: #555;">
+                View My GitHub
+              </a>
+            </p>
+          </div>
+        </div>
+
+      </div>
+<!-- Right Column: Contact Form -->
+<div class="contact-form" style="
+  flex: 1;
+  min-width: 300px;
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+">
+
+  <form action="https://api.web3forms.com/submit" method="POST" style="display: flex; flex-direction: column; gap: 18px;">
+
+    <!-- REQUIRED: Your Access Key -->
+    <input type="hidden" name="access_key" value="b0d43f1d-ae09-409a-bfe6-48520ff9b140">
+
+    <div style="display: flex; flex-direction: column;">
+      <label for="name" style="margin-bottom: 6px; font-weight: 600;">Name</label>
+      <input 
+        type="text" 
+        name="name" 
+        id="name" 
+        required 
+        placeholder="Your Name"
+        style="padding: 12px; border: 1px solid #ccc; border-radius: 6px; outline: none; font-size: 15px;"
+      >
+    </div>
+
+    <div style="display: flex; flex-direction: column;">
+      <label for="email" style="margin-bottom: 6px; font-weight: 600;">Email</label>
+      <input 
+        type="email" 
+        name="email" 
+        id="email" 
+        required 
+        placeholder="Your Email"
+        style="padding: 12px; border: 1px solid #ccc; border-radius: 6px; outline: none; font-size: 15px;"
+      >
+    </div>
+
+    <div style="display: flex; flex-direction: column;">
+      <label for="message" style="margin-bottom: 6px; font-weight: 600;">Message</label>
+      <textarea 
+        name="message" 
+        id="message" 
+        rows="5" 
+        required 
+        placeholder="Write your message"
+        style="padding: 12px; border: 1px solid #ccc; border-radius: 6px; outline: none; font-size: 15px; resize: none;"
+      ></textarea>
+    </div>
+
+    <button 
+      type="submit" 
+      style="
+        padding: 12px;
+        background-color: #0077b6;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+      "
+      onmouseover="this.style.backgroundColor='#005f91'"
+      onmouseout="this.style.backgroundColor='#0077b6'"
+    >
+      Send Message
+    </button>
+
+  </form>
+</div>
+
+
+     
